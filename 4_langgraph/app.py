@@ -3,9 +3,15 @@ from sidekick import Sidekick
 
 
 async def setup():
-    sidekick = Sidekick()
-    await sidekick.setup()
-    return sidekick
+    try:
+        sidekick = Sidekick()
+        await sidekick.setup()
+        return sidekick
+    except Exception as e:
+        print(f"Error during setup: {e}")
+        import traceback
+        traceback.print_exc()
+        raise
 
 
 async def process_message(sidekick, message, success_criteria, history):
@@ -28,12 +34,12 @@ def free_resources(sidekick):
         print(f"Exception during cleanup: {e}")
 
 
-with gr.Blocks(title="Sidekick", theme=gr.themes.Default(primary_hue="emerald")) as ui:
+with gr.Blocks(title="Sidekick") as ui:
     gr.Markdown("## Sidekick Personal Co-Worker")
     sidekick = gr.State(delete_callback=free_resources)
 
     with gr.Row():
-        chatbot = gr.Chatbot(label="Sidekick", height=300, type="messages")
+        chatbot = gr.Chatbot(label="Sidekick", height=300)
     with gr.Group():
         with gr.Row():
             message = gr.Textbox(show_label=False, placeholder="Your request to the Sidekick")
@@ -58,4 +64,4 @@ with gr.Blocks(title="Sidekick", theme=gr.themes.Default(primary_hue="emerald"))
     reset_button.click(reset, [], [message, success_criteria, chatbot, sidekick])
 
 
-ui.launch(inbrowser=True)
+ui.queue().launch(inbrowser=True)
