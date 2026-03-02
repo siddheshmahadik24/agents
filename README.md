@@ -1,3 +1,7 @@
+> **Personal Learning Fork** — This is my personal study repository for the [Master AI Agentic Engineering](https://edwarddonner.com) course by Edward Donner. It contains my exercises, notes, and experiments across 6 weeks covering OpenAI Agents SDK, CrewAI, LangGraph, AutoGen, and MCP.
+
+---
+
 ## Master AI Agentic Engineering -  build autonomous AI Agents
 
 ### 6 week journey to code and deploy AI Agents with OpenAI Agents SDK, CrewAI, LangGraph, AutoGen and MCP
